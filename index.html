@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Pricing Table Cards using CSS Flexbox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #334155;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .pricing-wrapper {
+      max-width: 1200px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .pricing-header h2 {
+      font-size: 2.5rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .pricing-header p {
+      color: #64748b;
+      font-size: 1.1rem;
+      margin-bottom: 50px;
+    }
+
+    /* Flexbox Container */
+    .pricing-cards {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    /* Individual Card */
+    .pricing-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 320px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Highlighting the middle/Pro card */
+    .pricing-card.pro {
+      border: 2px solid #6366f1;
+      transform: scale(1.05);
+      box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.2);
+    }
+
+    .pricing-card.pro:hover {
+      transform: scale(1.05) translateY(-10px);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #6366f1;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .plan-name {
+      font-size: 1.2rem;
+      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .plan-price {
+      font-size: 3.5rem;
+      color: #0f172a;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .plan-price span {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      margin-top: 10px;
+      margin-right: 5px;
+    }
+    
+    .plan-period {
+      font-size: 1rem !important;
+      color: #94a3b8 !important;
+      align-self: flex-end;
+      margin-bottom: 12px;
+      margin-left: 5px;
+      font-weight: 500;
+    }
+
+    .plan-desc {
+      color: #64748b;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 40px;
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    .features-list li {
+      margin-bottom: 15px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    .features-list li svg {
+      width: 20px;
+      height: 20px;
+      fill: #10b981;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .features-list li.disabled {
+      color: #cbd5e1;
+      text-decoration: line-through;
+    }
+
+    .features-list li.disabled svg {
+      fill: #cbd5e1;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #6366f1;
+      border: 2px solid #e0e7ff;
+    }
+
+    .btn-outline:hover {
+      background: #e0e7ff;
+    }
+
+    .btn-filled {
+      background: #6366f1;
+      color: white;
+      box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-filled:hover {
+      background: #4f46e5;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .pricing-cards {
+        align-items: stretch;
+      }
+      .pricing-card.pro {
+        transform: scale(1);
+      }
+      .pricing-card.pro:hover {
+        transform: translateY(-10px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .pricing-card {
+        width: 100%;
+        max-width: 400px;
+      }
+    }
+  </style>
+
+            <meta name="description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="robots" content="index, follow">
+            <meta property="og:title" content="Modern Pricing Table Cards using CSS Flexbox">
+            <meta property="og:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta property="og:image" content="https://codescompiler.com/images/posts/modern-pricing-table-cards-using-css-flexbox-5.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="Modern Pricing Table Cards using CSS Flexbox">
+            <meta name="twitter:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="twitter:image" content="https://codescompiler.com/images/posts/modern-pricing-table-cards-using-css-flexbox-5.png">
+          </head>
+<body>
+
+<!-- ── CODESCOMPILER DEMO HEADER ── -->
+<style>
+  #cc-demo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    background: #1a1b26;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999999;
+  }
+  #cc-demo-header a { text-decoration: none; color: white; }
+  .cc-logo { font-size: 14px; font-weight: 900; }
+  .cc-logo span { color: #04aa6d; }
+  .cc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 12px; }
+  .cc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-actions { display: flex; gap: 8px; }
+  .cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+  }
+  .cc-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .cc-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 600px) {
+    .cc-title { display: none; }
+    .cc-btn span { display: none; }
+  }
+</style>
+<header id="cc-demo-header">
+  <div style="display: flex; align-items: center; overflow: hidden;">
+    <a href="https://codescompiler.com" class="cc-logo" target="_blank" rel="dofollow"><span>Codes</span>Compiler</a>
+    <div class="cc-sep"></div>
+    <h1 class="cc-title" title="Modern Pricing Table Cards using CSS Flexbox" style="margin: 0; font-size: 13px; font-weight: 600;">📺 Modern Pricing Table Cards using CSS Flexbox</h1>
+  </div>
+  <div class="cc-actions">
+    <a href="https://codescompiler.com/blog/modern-pricing-table-cards-using-css-flexbox-5" class="cc-btn" target="_blank" rel="dofollow" title="Read the full post">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Back to Post</span>
+    </a>
+    <a href="index.html" class="cc-btn" target="_blank" download="modern-pricing-table-cards-using-css-flexbox-5.html" title="Download source file">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <span>Download</span>
+    </a>
+    <button onclick="document.getElementById('cc-demo-header').style.display='none'" class="cc-btn" title="Hide header for fullscreen view">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+<!-- ================================== -->
+
+
+  <div class="pricing-wrapper">
+    <div class="pricing-header">
+      <h2>Simple, Transparent Pricing</h2>
+      <p>Choose the plan that best fits your needs. No hidden fees.</p>
+    </div>
+
+    <div class="pricing-cards">
+      
+      <!-- Basic Plan -->
+      <div class="pricing-card">
+        <h3 class="plan-name">Basic</h3>
+        <div class="plan-price"><span>$</span>9<span class="plan-period">/mo</span></div>
+        <p class="plan-desc">Perfect for individuals starting out.</p>
+        
+        <ul class="features-list">
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> 1 User Account</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> 10GB Storage</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> Basic Support</li>
+          <li class="disabled"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> Custom Analytics</li>
+        </ul>
+        <a href="#" class="btn btn-outline">Get Started</a>
+      </div>
+
+      <!-- Pro Plan (Highlighted) -->
+      <div class="pricing-card pro">
+        <div class="popular-badge">Most Popular</div>
+        <h3 class="plan-name">Pro</h3>
+        <div class="plan-price"><span>$</span>29<span class="plan-period">/mo</span></div>
+        <p class="plan-desc">Ideal for small businesses and teams.</p>
+        
+        <ul class="features-list">
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> 5 User Accounts</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> 100GB Storage</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> Priority Support</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> Custom Analytics</li>
+        </ul>
+        <a href="#" class="btn btn-filled">Get Started</a>
+      </div>
+
+      <!-- Enterprise Plan -->
+      <div class="pricing-card">
+        <h3 class="plan-name">Enterprise</h3>
+        <div class="plan-price"><span>$</span>99<span class="plan-period">/mo</span></div>
+        <p class="plan-desc">For large scale organizations.</p>
+        
+        <ul class="features-list">
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> Unlimited Users</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> Unlimited Storage</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> 24/7 Dedicated Support</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg> Custom Integrations</li>
+        </ul>
+        <a href="#" class="btn btn-outline">Contact Sales</a>
+      </div>
+
+    </div>
+  </div>
+
+
+</body></html>
